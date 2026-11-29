@@ -75,7 +75,7 @@ rawResources:
             dirty=$(git status --porcelain --untracked-files=no -- . \
               ':(exclude)automations.yaml' \
               ':(exclude)scenes.yaml' \
-              ':(exclude)scripts.yaml \
+              ':(exclude)scripts.yaml' \
               ':(exclude).storage/lovelace*')
             if [ -n "${dirty}" ]; then
               echo "$(date -u +%FT%TZ) local changes present, skipping pull"
