@@ -1,0 +1,21 @@
+---
+name: kyverno-policy-tests
+on:
+  pull_request:
+    paths:
+      - kubernetes/apps/policy/kyverno/**
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Kyverno CLI
+        env:
+          # renovate: datasource=github-releases depName=kyverno/kyverno
+          KYVERNO_VERSION: v1.20.0
+        run: |
+          curl -sSL -o kyverno.tgz "https://github.com/kyverno/kyverno/releases/download/${KYVERNO_VERSION}/kyverno-cli_${KYVERNO_VERSION}_linux_x86_64.tar.gz"
+          tar -xzf kyverno.tgz kyverno
+          sudo mv kyverno /usr/local/bin/
+      - name: Run tests
+        run: kubernetes/apps/policy/kyverno/tests/run-tests.sh
