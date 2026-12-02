@@ -1,6 +1,5 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/mutatingpolicy_v1.json
-# CEL-based variant of ndots-fix (migrated from ClusterPolicy)
 ---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
@@ -24,16 +23,23 @@ spec:
         apiVersions: ["v1"]
         operations: ["CREATE"]
         resources: ["pods"]
+  variables:
+    - name: ndotsOption
+      expression: '{"name": "ndots", "value": "1"}'
   mutations:
-    - patchType: ApplyConfiguration
-      applyConfiguration:
+    - patchType: JSONPatch
+      jsonPatch:
         expression: >-
-          Object{
-            spec: Object.spec{
-              dnsConfig: Object.spec.dnsConfig{
-                options: [
-                  Object.spec.dnsConfig.options{ name: "ndots", value: "1" }
-                ]
-              }
-            }
-          }
+          !has(object.spec.dnsConfig)
+            ? [JSONPatch{op: "add", path: "/spec/dnsConfig", value: {"options": [variables.ndotsOption]}}]
+          : !has(object.spec.dnsConfig.options)
+            ? [JSONPatch{op: "add", path: "/spec/dnsConfig/options", value: [variables.ndotsOption]}]
+          : object.spec.dnsConfig.options.exists(o, o.name == "ndots")
+            ? lists.range(size(object.spec.dnsConfig.options))
+                .filter(i, object.spec.dnsConfig.options[i].name == "ndots")
+                .map(i, JSONPatch{
+                  op: "replace",
+                  path: "/spec/dnsConfig/options/" + string(i) + "/value",
+                  value: "1"
+                })
+          : [JSONPatch{op: "add", path: "/spec/dnsConfig/options/-", value: variables.ndotsOption}]

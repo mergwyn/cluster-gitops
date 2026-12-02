@@ -1,6 +1,4 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
-# Migrated from ClusterPolicy inject-velero-backup-defaults (+() anchors -> has() guards)
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
