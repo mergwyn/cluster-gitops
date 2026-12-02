@@ -1,28 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/mutatingpolicy_v1.json
+# CEL-based variant of ndots-fix (migrated from ClusterPolicy)
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: ndots-fix
 spec:
-  background: false
-  rules:
-    - name: fix-ndots
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-              namespaces:
-                - argocd
-                - home-assistant
-                - media
-                - network
-                - system
-                - vpn
-      mutate:
-        patchStrategicMerge:
-          spec:
-            dnsConfig:
-              options:
-                - name: ndots
-                  value: "1"
+  failurePolicy: Ignore
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - argocd
+            - home-assistant
+            - media
+            - network
+            - system
+            - vpn
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          Object{
+            spec: Object.spec{
+              dnsConfig: Object.spec.dnsConfig{
+                options: [
+                  Object.spec.dnsConfig.options{ name: "ndots", value: "1" }
+                ]
+              }
+            }
+          }

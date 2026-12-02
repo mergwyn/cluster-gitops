@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: same-key-different-policy
+  namespace: media
+spec:
+  selector:
+    matchLabels:
+      app: same-key-different-policy
+  template:
+    metadata:
+      labels:
+        app: same-key-different-policy
+    spec:
+      containers:
+        - name: app
+          image: busybox
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: same-key-different-policy
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: same-key-different-policy

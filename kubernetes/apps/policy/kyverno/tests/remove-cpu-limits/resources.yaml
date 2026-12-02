@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-and-memory
+  namespace: media
+spec:
+  containers:
+    - name: app
+      image: busybox
+      resources:
+        requests:
+          cpu: 100m
+          memory: 64Mi
+        limits:
+          cpu: 500m
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mixed-containers
+  namespace: media
+spec:
+  containers:
+    - name: first
+      image: busybox
+      resources:
+        limits:
+          cpu: 500m
+    - name: second
+      image: busybox
+      resources:
+        limits:
+          memory: 128Mi
+    - name: third
+      image: busybox
+      resources:
+        limits:
+          cpu: "1"
+          memory: 256Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-resources
+  namespace: media
+spec:
+  containers:
+    - name: app
+      image: busybox
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-limit-only
+  namespace: media
+spec:
+  containers:
+    - name: app
+      image: busybox
+      resources:
+        limits:
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: init-container
+  namespace: media
+spec:
+  initContainers:
+    - name: init
+      image: busybox
+      resources:
+        limits:
+          cpu: 500m
+  containers:
+    - name: app
+      image: busybox
+      resources:
+        limits:
+          cpu: 500m

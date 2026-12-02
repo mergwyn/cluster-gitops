@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: same-key
+  namespace: media
+spec:
+  selector:
+    matchLabels:
+      app: same-key
+  template:
+    metadata:
+      labels:
+        app: same-key
+    spec:
+      containers:
+        - name: app
+          image: busybox
+      topologySpreadConstraints:
+        - maxSkew: 3
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: same-key

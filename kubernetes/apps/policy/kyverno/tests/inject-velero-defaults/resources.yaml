@@ -1,0 +1,62 @@
+# Backup with no exclusions: both defaults added
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: backup-empty
+  namespace: velero
+spec:
+  includedNamespaces: ["media"]
+---
+# Backup with its own excludedNamespaces: only excludedResources added
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: backup-namespaces-set
+  namespace: velero
+spec:
+  includedNamespaces: ["*"]
+  excludedNamespaces: ["kube-system"]
+---
+# Backup with both set: unchanged
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: backup-both-set
+  namespace: velero
+spec:
+  excludedNamespaces: ["kube-system"]
+  excludedResources: ["events"]
+---
+# Schedule with no exclusions: both defaults added under spec.template
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: schedule-empty
+  namespace: velero
+spec:
+  schedule: "0 2 * * *"
+  template:
+    includedNamespaces: ["media"]
+---
+# Schedule with its own excludedResources: only excludedNamespaces added
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: schedule-resources-set
+  namespace: velero
+spec:
+  schedule: "0 3 * * *"
+  template:
+    excludedResources: ["events"]
+---
+# Schedule with both set: unchanged
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: schedule-both-set
+  namespace: velero
+spec:
+  schedule: "0 4 * * *"
+  template:
+    excludedNamespaces: ["kube-system"]
+    excludedResources: ["events"]

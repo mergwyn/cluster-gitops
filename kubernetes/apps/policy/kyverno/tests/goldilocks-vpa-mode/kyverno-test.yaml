@@ -1,0 +1,23 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: goldilocks-vpa-mode
+policies:
+  - ../../resources/goldilocks-vpa-mode.yaml
+resources:
+  - resources.yaml
+results:
+  - policy: goldilocks-vpa-mode
+    isMutatingPolicy: true
+    kind: Namespace
+    resources:
+      - media
+    patchedResources: patched-media.yaml
+    result: pass
+  - policy: goldilocks-vpa-mode
+    isMutatingPolicy: true
+    kind: Namespace
+    resources:
+      - monitoring
+    patchedResources: patched-monitoring.yaml
+    result: pass

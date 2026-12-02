@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unlabelled
+  namespace: media
+spec:
+  selector:
+    matchLabels:
+      app: unlabelled
+  template:
+    metadata:
+      labels:
+        app: unlabelled
+    spec:
+      containers:
+        - name: app
+          image: busybox
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: unlabelled

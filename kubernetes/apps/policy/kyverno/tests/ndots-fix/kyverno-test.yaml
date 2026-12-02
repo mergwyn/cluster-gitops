@@ -1,0 +1,38 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: ndots-fix
+policies:
+  - ../../resources/ndots-fix.yaml
+resources:
+  - resources.yaml
+results:
+  # No dnsConfig: ndots=1 added
+  - policy: ndots-fix
+    isMutatingPolicy: true
+    kind: Pod
+    resources: [no-dns-config]
+    patchedResources: patched-no-dns-config.yaml
+    result: pass
+  # Other dnsConfig fields are preserved
+  - policy: ndots-fix
+    isMutatingPolicy: true
+    kind: Pod
+    resources: [with-nameservers]
+    patchedResources: patched-with-nameservers.yaml
+    result: pass
+  # Existing options are kept; ndots appended
+  - policy: ndots-fix
+    isMutatingPolicy: true
+    kind: Pod
+    resources: [other-option]
+    patchedResources: patched-other-option.yaml
+    result: pass
+  # Existing ndots value is overridden
+  - policy: ndots-fix
+    isMutatingPolicy: true
+    kind: Pod
+    resources: [ndots-5]
+    patchedResources: patched-ndots-5.yaml
+    result: pass

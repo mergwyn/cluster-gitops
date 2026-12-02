@@ -1,0 +1,36 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: velero-exclude-cache-pvcs
+policies:
+  - ../../resources/velero-exclude-cache-pvcs.yaml
+resources:
+  - resources.yaml
+results:
+  # Name ends in -cache: label added
+  - policy: velero-exclude-cache-pvcs
+    isMutatingPolicy: true
+    kind: PersistentVolumeClaim
+    resources: [plex-cache]
+    patchedResources: patched-plex-cache.yaml
+    result: pass
+  # Existing labels are preserved
+  - policy: velero-exclude-cache-pvcs
+    isMutatingPolicy: true
+    kind: PersistentVolumeClaim
+    resources: [labelled-cache]
+    patchedResources: patched-labelled-cache.yaml
+    result: pass
+  # Name does not end in -cache: policy skipped (matchConditions)
+  - policy: velero-exclude-cache-pvcs
+    isMutatingPolicy: true
+    kind: PersistentVolumeClaim
+    resources: [plex-config]
+    result: skip
+  # "cache" elsewhere in the name must not match
+  - policy: velero-exclude-cache-pvcs
+    isMutatingPolicy: true
+    kind: PersistentVolumeClaim
+    resources: [cache-data]
+    result: skip

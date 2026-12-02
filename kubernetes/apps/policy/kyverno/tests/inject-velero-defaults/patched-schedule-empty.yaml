@@ -1,0 +1,11 @@
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: schedule-empty
+  namespace: velero
+spec:
+  schedule: "0 2 * * *"
+  template:
+    includedNamespaces: ["media"]
+    excludedNamespaces: ["velero"]
+    excludedResources: ["datauploads.velero.io"]

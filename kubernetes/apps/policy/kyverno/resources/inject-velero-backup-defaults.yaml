@@ -1,39 +1,48 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
+# Migrated from ClusterPolicy inject-velero-backup-defaults (+() anchors -> has() guards)
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: inject-velero-backup-defaults
 spec:
-  background: false
-  rules:
-    - name: mutate-velero-backups
-      match:
-        any:
-          - resources:
-              kinds:
-                - velero.io/v1/Backup
-      mutate:
-        patchStrategicMerge:
-          spec:
-            +(excludedNamespaces):
-              - velero
-            +(excludedResources):
-              - datauploads.velero.io
-
-    - name: mutate-velero-schedules
-      match:
-        any:
-          - resources:
-              kinds:
-                - velero.io/v1/Schedule
-      mutate:
-        patchStrategicMerge:
-          spec:
-            template:
-              +(excludedNamespaces):
-                - velero
-              +(excludedResources):
-                - datauploads.velero.io
-
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["velero.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["backups"]
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          has(object.spec.excludedNamespaces) ? [] :
+          [JSONPatch{op: "add", path: "/spec/excludedNamespaces", value: ["velero"]}]
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          has(object.spec.excludedResources) ? [] :
+          [JSONPatch{op: "add", path: "/spec/excludedResources", value: ["datauploads.velero.io"]}]
+---
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  name: inject-velero-schedule-defaults
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["velero.io"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["schedules"]
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          has(object.spec.template.excludedNamespaces) ? [] :
+          [JSONPatch{op: "add", path: "/spec/template/excludedNamespaces", value: ["velero"]}]
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          has(object.spec.template.excludedResources) ? [] :
+          [JSONPatch{op: "add", path: "/spec/template/excludedResources", value: ["datauploads.velero.io"]}]

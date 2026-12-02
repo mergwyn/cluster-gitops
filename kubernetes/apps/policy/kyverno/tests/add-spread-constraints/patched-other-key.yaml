@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: other-key
+  namespace: media
+spec:
+  selector:
+    matchLabels:
+      app: other-key
+  template:
+    metadata:
+      labels:
+        app: other-key
+    spec:
+      containers:
+        - name: app
+          image: busybox
+      topologySpreadConstraints:
+        - maxSkew: 2
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: other-key
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: other-key

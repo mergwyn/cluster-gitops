@@ -1,0 +1,47 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: inject-velero-defaults
+policies:
+  - ../../resources/inject-velero-backup-defaults.yaml
+resources:
+  - resources.yaml
+results:
+  # --- Backups ---
+  - policy: inject-velero-backup-defaults
+    isMutatingPolicy: true
+    kind: Backup
+    resources: [backup-empty]
+    patchedResources: patched-backup-empty.yaml
+    result: pass
+  - policy: inject-velero-backup-defaults
+    isMutatingPolicy: true
+    kind: Backup
+    resources: [backup-namespaces-set]
+    patchedResources: patched-backup-namespaces-set.yaml
+    result: pass
+  - policy: inject-velero-backup-defaults
+    isMutatingPolicy: true
+    kind: Backup
+    resources: [backup-both-set]
+    patchedResources: patched-backup-both-set.yaml
+    result: pass
+  # --- Schedules ---
+  - policy: inject-velero-schedule-defaults
+    isMutatingPolicy: true
+    kind: Schedule
+    resources: [schedule-empty]
+    patchedResources: patched-schedule-empty.yaml
+    result: pass
+  - policy: inject-velero-schedule-defaults
+    isMutatingPolicy: true
+    kind: Schedule
+    resources: [schedule-resources-set]
+    patchedResources: patched-schedule-resources-set.yaml
+    result: pass
+  - policy: inject-velero-schedule-defaults
+    isMutatingPolicy: true
+    kind: Schedule
+    resources: [schedule-both-set]
+    patchedResources: patched-schedule-both-set.yaml
+    result: pass

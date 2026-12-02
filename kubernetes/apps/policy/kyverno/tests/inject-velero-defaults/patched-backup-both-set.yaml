@@ -1,0 +1,8 @@
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: backup-both-set
+  namespace: velero
+spec:
+  excludedNamespaces: ["kube-system"]
+  excludedResources: ["events"]
