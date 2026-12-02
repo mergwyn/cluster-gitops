@@ -19,9 +19,3 @@ releases:
       # - values-rules.yaml  # rules will ne installed by argocd run
       - ../../apps/gitops/argocd/values.yaml
       - ../../apps/gitops/argocd/values-repo-server.yaml
-
-  - name: argocd-resources
-    namespace: argocd
-    inherit:
-      - template: raw
-    chart: ../../apps/gitops/argocd/resources
