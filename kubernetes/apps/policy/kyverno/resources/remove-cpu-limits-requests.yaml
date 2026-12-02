@@ -5,6 +5,9 @@ metadata:
   name: remove-cpu-limits
 spec:
   failurePolicy: Ignore
+  autogen:
+    podControllers:
+      controllers: []
   matchConstraints:
     resourceRules:
       - apiGroups: [""]

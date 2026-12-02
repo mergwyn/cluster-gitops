@@ -6,6 +6,9 @@ metadata:
   name: ndots-fix
 spec:
   failurePolicy: Ignore
+  autogen:
+    podControllers:
+      controllers: []
   matchConstraints:
     namespaceSelector:
       matchExpressions:

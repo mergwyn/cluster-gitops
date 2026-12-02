@@ -18,6 +18,14 @@ spec:
         apiVersions: ["v1"]
         operations: ["CREATE", "UPDATE"]
         resources: ["deployments"]
+  matchConditions:
+    # Skip (rather than emit an empty patch) when our constraint is already present
+    - name: constraint-not-present
+      expression: >-
+        !has(object.spec.template.spec.topologySpreadConstraints) ||
+        !object.spec.template.spec.topologySpreadConstraints.exists(c,
+          c.topologyKey == "kubernetes.io/hostname" &&
+          c.whenUnsatisfiable == "ScheduleAnyway")
   variables:
     - name: appName
       expression: >-
@@ -44,10 +52,6 @@ spec:
                 path: "/spec/template/spec/topologySpreadConstraints",
                 value: [variables.constraint]
               }]
-          : object.spec.template.spec.topologySpreadConstraints.exists(c,
-              c.topologyKey == "kubernetes.io/hostname" &&
-              c.whenUnsatisfiable == "ScheduleAnyway")
-            ? []
           : [JSONPatch{
               op: "add",
               path: "/spec/template/spec/topologySpreadConstraints/-",

@@ -28,13 +28,12 @@ results:
     resources: [other-key]
     patchedResources: patched-other-key.yaml
     result: pass
-  # Identical topologyKey and whenUnsatisfiable: unchanged
+  # Identical topologyKey and whenUnsatisfiable: policy skipped
   - policy: add-spread-constraints
     isMutatingPolicy: true
     kind: Deployment
     resources: [same-key]
-    patchedResources: patched-same-key.yaml
-    result: pass
+    result: skip
   # Same topologyKey, different whenUnsatisfiable: ours is appended
   - policy: add-spread-constraints
     isMutatingPolicy: true
