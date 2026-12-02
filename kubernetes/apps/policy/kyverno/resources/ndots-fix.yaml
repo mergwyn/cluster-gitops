@@ -9,6 +9,9 @@ spec:
   autogen:
     podControllers:
       controllers: []
+  evaluation:
+    background:
+      enabled: false
   matchConstraints:
     namespaceSelector:
       matchExpressions:

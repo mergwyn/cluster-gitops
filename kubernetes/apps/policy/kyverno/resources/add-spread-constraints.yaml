@@ -3,7 +3,7 @@
 # Adds a hostname spread constraint to Deployments.
 # - No constraints defined: the list is created.
 # - Constraints defined: ours is appended, unless one with the same
-#   topologyKey and whenUnsatisfiable already exists.
+#   topologyKey and whenUnsatisfiable already exists (policy skipped).
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
@@ -12,6 +12,8 @@ spec:
   evaluation:
     mutateExisting:
       enabled: false
+    background:
+      enabled: false
   matchConstraints:
     resourceRules:
       - apiGroups: ["apps"]
@@ -19,7 +21,6 @@ spec:
         operations: ["CREATE", "UPDATE"]
         resources: ["deployments"]
   matchConditions:
-    # Skip (rather than emit an empty patch) when our constraint is already present
     - name: constraint-not-present
       expression: >-
         !has(object.spec.template.spec.topologySpreadConstraints) ||

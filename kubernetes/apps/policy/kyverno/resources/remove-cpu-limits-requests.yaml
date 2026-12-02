@@ -2,9 +2,12 @@
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
-  name: remove-cpu-limits
+  name: remove-cpu-limits-requests
 spec:
   failurePolicy: Ignore
+  evaluation:
+    background:
+      enabled: false
   autogen:
     podControllers:
       controllers: []

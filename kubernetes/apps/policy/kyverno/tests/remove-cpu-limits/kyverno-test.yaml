@@ -8,35 +8,35 @@ resources:
   - resources.yaml
 results:
   # CPU limit removed; memory limit and CPU request kept
-  - policy: remove-cpu-limits
+  - policy: remove-cpu-limits-requests
     isMutatingPolicy: true
     kind: Pod
     resources: [cpu-and-memory]
     patchedResources: patched-cpu-and-memory.yaml
     result: pass
   # Only the containers that have a CPU limit are changed
-  - policy: remove-cpu-limits
+  - policy: remove-cpu-limits-requests
     isMutatingPolicy: true
     kind: Pod
     resources: [mixed-containers]
     patchedResources: patched-mixed-containers.yaml
     result: pass
   # No resources block: pod unchanged
-  - policy: remove-cpu-limits
+  - policy: remove-cpu-limits-requests
     isMutatingPolicy: true
     kind: Pod
     resources: [no-resources]
     patchedResources: patched-no-resources.yaml
     result: pass
   # Limits without cpu: pod unchanged
-  - policy: remove-cpu-limits
+  - policy: remove-cpu-limits-requests
     isMutatingPolicy: true
     kind: Pod
     resources: [memory-limit-only]
     patchedResources: patched-memory-limit-only.yaml
     result: pass
   # Documents current behaviour: initContainers are NOT handled
-  - policy: remove-cpu-limits
+  - policy: remove-cpu-limits-requests
     isMutatingPolicy: true
     kind: Pod
     resources: [init-container]

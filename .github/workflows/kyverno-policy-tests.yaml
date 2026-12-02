@@ -2,8 +2,8 @@
 name: kyverno-policy-tests
 on:
   pull_request:
-    paths:
-      - kubernetes/apps/policy/kyverno/**
+    #paths:
+    #  - kubernetes/apps/policy/kyverno/**
 jobs:
   test:
     runs-on: ubuntu-latest

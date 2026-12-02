@@ -22,7 +22,8 @@ spec:
           - path: kubernetes/apps/network/cilium/app.yaml
             exclude: true
           - path: kubernetes/apps/ingress/traefik/app.yaml
-
+          - path: kubernetes/apps/policy/helmfile-doctor/app.yaml
+          - path: kubernetes/apps/policy/kyverno/app.yaml
   template:
     metadata:
       name: "{{.path.basename}}"

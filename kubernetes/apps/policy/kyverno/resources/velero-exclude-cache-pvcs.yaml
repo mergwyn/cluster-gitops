@@ -8,6 +8,8 @@ spec:
   evaluation:
     mutateExisting:
       enabled: false
+    background:
+      enabled: false
   matchConstraints:
     resourceRules:
       - apiGroups: [""]

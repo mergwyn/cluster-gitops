@@ -1,9 +1,17 @@
 ---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
 apiVersion: policies.kyverno.io/v1
 kind: MutatingPolicy
 metadata:
   name: goldilocks-vpa-mode
 spec:
+  evaluation:
+    # Also relabel existing namespaces when the policy changes
+    # (no targetMatchConstraints: matched namespaces are the targets)
+    mutateExisting:
+      enabled: true
+    background:
+      enabled: false
   matchConstraints:
     resourceRules:
       - apiGroups: [""]

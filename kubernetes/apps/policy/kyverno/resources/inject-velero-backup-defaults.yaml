@@ -4,6 +4,9 @@ kind: MutatingPolicy
 metadata:
   name: inject-velero-backup-defaults
 spec:
+  evaluation:
+    background:
+      enabled: false
   matchConstraints:
     resourceRules:
       - apiGroups: ["velero.io"]
@@ -27,6 +30,9 @@ kind: MutatingPolicy
 metadata:
   name: inject-velero-schedule-defaults
 spec:
+  evaluation:
+    background:
+      enabled: false
   matchConstraints:
     resourceRules:
       - apiGroups: ["velero.io"]
