@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mixed-containers
+  namespace: media
+spec:
+  containers:
+    - name: first
+      image: busybox
+      resources:
+        limits: {}
+    - name: second
+      image: busybox
+      resources:
+        limits:
+          memory: 128Mi
+    - name: third
+      image: busybox
+      resources:
+        limits:
+          memory: 256Mi

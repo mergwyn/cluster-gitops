@@ -1,31 +1,60 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
+# Adds a hostname spread constraint to Deployments.
+# - No constraints defined: the list is created.
+# - Constraints defined: ours is appended, unless one with the same
+#   topologyKey and whenUnsatisfiable already exists (policy skipped).
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: add-spread-constraints
-  annotations:
-    pod-policies.kyverno.io/autogen-controllers: none
 spec:
-  background: false
-  mutateExistingOnPolicyUpdate: false
-  rules:
-    - name: add-spread-constraints
-      match:
-        any:
-          - resources:
-              kinds:
-                - Deployment
-      mutate:
-        patchStrategicMerge:
-          spec:
-            template:
-              spec:
-                topologySpreadConstraints:
-                  - maxSkew: 1
-                    topologyKey: "kubernetes.io/hostname"
-                    whenUnsatisfiable: ScheduleAnyway
-                    labelSelector:
-                      matchLabels:
-                        # Corrected JMESPath syntax for keys with dots
-                        app.kubernetes.io/name: '{{ request.object.metadata.labels."app.kubernetes.io/name" || request.object.metadata.name }}'
+  evaluation:
+    mutateExisting:
+      enabled: false
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["apps"]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["deployments"]
+  matchConditions:
+    - name: constraint-not-present
+      expression: >-
+        !has(object.spec.template.spec.topologySpreadConstraints) ||
+        !object.spec.template.spec.topologySpreadConstraints.exists(c,
+          c.topologyKey == "kubernetes.io/hostname" &&
+          c.whenUnsatisfiable == "ScheduleAnyway")
+  variables:
+    - name: appName
+      expression: >-
+        has(object.metadata.labels) && "app.kubernetes.io/name" in object.metadata.labels
+          ? object.metadata.labels["app.kubernetes.io/name"]
+          : object.metadata.name
+    - name: constraint
+      expression: >-
+        {
+          "maxSkew": dyn(1),
+          "topologyKey": dyn("kubernetes.io/hostname"),
+          "whenUnsatisfiable": dyn("ScheduleAnyway"),
+          "labelSelector": dyn({
+            "matchLabels": {"app.kubernetes.io/name": variables.appName}
+          })
+        }
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          !has(object.spec.template.spec.topologySpreadConstraints)
+            ? [JSONPatch{
+                op: "add",
+                path: "/spec/template/spec/topologySpreadConstraints",
+                value: [variables.constraint]
+              }]
+          : [JSONPatch{
+              op: "add",
+              path: "/spec/template/spec/topologySpreadConstraints/-",
+              value: variables.constraint
+            }]

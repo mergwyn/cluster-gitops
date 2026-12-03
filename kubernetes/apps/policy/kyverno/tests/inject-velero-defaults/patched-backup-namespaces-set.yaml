@@ -1,0 +1,9 @@
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: backup-namespaces-set
+  namespace: velero
+spec:
+  includedNamespaces: ["*"]
+  excludedNamespaces: ["kube-system"]
+  excludedResources: ["datauploads.velero.io"]

@@ -1,0 +1,32 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: helmfile-doctor-rbac
+policies:
+  - ../../resources/helmfile-doctor-rbac.yaml
+resources:
+  - resources.yaml
+results:
+  # RoleBinding generated in an ordinary namespace
+  - policy: generate-helmfile-doctor-binding
+    isGeneratingPolicy: true
+    kind: Namespace
+    resources: [media]
+    generatedResource: generated-media.yaml
+    result: pass
+  # System namespaces are excluded
+  - policy: generate-helmfile-doctor-binding
+    isGeneratingPolicy: true
+    kind: Namespace
+    resources: [kube-system]
+    result: skip
+  - policy: generate-helmfile-doctor-binding
+    isGeneratingPolicy: true
+    kind: Namespace
+    resources: [kube-public]
+    result: skip
+  - policy: generate-helmfile-doctor-binding
+    isGeneratingPolicy: true
+    kind: Namespace
+    resources: [kube-node-lease]
+    result: skip

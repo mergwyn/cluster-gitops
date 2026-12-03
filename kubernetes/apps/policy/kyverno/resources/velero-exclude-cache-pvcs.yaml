@@ -1,21 +1,30 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: velero-exclude-cache-pvcs
 spec:
-  rules:
-    - name: exclude-cache-pvcs-from-velero
-      match:
-        any:
-          - resources:
-              kinds:
-                - PersistentVolumeClaim
-              name: "*-cache"
-      mutate:
-        patchStrategicMerge:
-          metadata:
-            labels:
-              velero.io/exclude-from-backup: "true"
-
+  evaluation:
+    mutateExisting:
+      enabled: false
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["persistentvolumeclaims"]
+  matchConditions:
+    - name: match-cache-pvc
+      expression: "object.metadata.name.endsWith('-cache')"
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          Object{
+            metadata: Object.metadata{
+              labels: {"velero.io/exclude-from-backup": "true"}
+            }
+          }

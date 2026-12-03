@@ -1,0 +1,9 @@
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  name: backup-empty
+  namespace: velero
+spec:
+  includedNamespaces: ["media"]
+  excludedNamespaces: ["velero"]
+  excludedResources: ["datauploads.velero.io"]

@@ -1,0 +1,43 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: add-spread-constraints
+policies:
+  - ../../resources/add-spread-constraints.yaml
+resources:
+  - resources.yaml
+results:
+  # Selector taken from the app.kubernetes.io/name label
+  - policy: add-spread-constraints
+    isMutatingPolicy: true
+    kind: Deployment
+    resources: [labelled]
+    patchedResources: patched-labelled.yaml
+    result: pass
+  # No labels: selector falls back to the Deployment name
+  - policy: add-spread-constraints
+    isMutatingPolicy: true
+    kind: Deployment
+    resources: [unlabelled]
+    patchedResources: patched-unlabelled.yaml
+    result: pass
+  # Constraint on a different topologyKey: ours is appended
+  - policy: add-spread-constraints
+    isMutatingPolicy: true
+    kind: Deployment
+    resources: [other-key]
+    patchedResources: patched-other-key.yaml
+    result: pass
+  # Identical topologyKey and whenUnsatisfiable: policy skipped
+  - policy: add-spread-constraints
+    isMutatingPolicy: true
+    kind: Deployment
+    resources: [same-key]
+    result: skip
+  # Same topologyKey, different whenUnsatisfiable: ours is appended
+  - policy: add-spread-constraints
+    isMutatingPolicy: true
+    kind: Deployment
+    resources: [same-key-different-policy]
+    patchedResources: patched-same-key-different-policy.yaml
+    result: pass

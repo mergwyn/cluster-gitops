@@ -1,0 +1,10 @@
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: schedule-resources-set
+  namespace: velero
+spec:
+  schedule: "0 3 * * *"
+  template:
+    excludedResources: ["events"]
+    excludedNamespaces: ["velero"]

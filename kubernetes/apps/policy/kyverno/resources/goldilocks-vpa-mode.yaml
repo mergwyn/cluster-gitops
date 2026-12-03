@@ -1,56 +1,38 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: goldilocks-vpa-mode
 spec:
-  mutateExistingOnPolicyUpdate: true
-  rules:
-    # Subset: auto-apply recommendations
-    - name: vpa-auto-for-apps
-      match:
-        any:
-          - resources:
-              kinds:
-                - Namespace
-      mutate:
-        targets:
-          - apiVersion: v1
-            kind: Namespace
-            preconditions:
-              all:
-                - key: "{{ target.metadata.name }}"
-                  operator: AnyIn
-                  value: &autons
-                    - default
-                    - system
-                    - media
-                    - reloader-system
-        patchStrategicMerge:
-          metadata:
-            labels:
-              goldilocks.fairwinds.com/enabled: "true"
-              goldilocks.fairwinds.com/vpa-update-mode: "InPlaceOrRecreate"
-
-    # Everything else: recommendations only
-    - name: vpa-guidance-only
-      match:
-        any:
-          - resources:
-              kinds:
-                - Namespace
-      mutate:
-        targets:
-          - apiVersion: v1
-            kind: Namespace
-            preconditions:
-              all:
-                - key: "{{ target.metadata.name }}"
-                  operator: AnyNotIn
-                  value: *autons
-        patchStrategicMerge:
-          metadata:
-            labels:
-              goldilocks.fairwinds.com/enabled: "true"
-              goldilocks.fairwinds.com/vpa-update-mode: "Off"
+  evaluation:
+    # Also relabel existing namespaces when the policy changes
+    # (no targetMatchConstraints: matched namespaces are the targets)
+    mutateExisting:
+      enabled: true
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["namespaces"]
+  variables:
+    - name: autoNamespaces
+      expression: "['default', 'system', 'media', 'reloader-system']"
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          Object{
+            metadata: Object.metadata{
+              labels: {
+                "goldilocks.fairwinds.com/enabled": "true",
+                "goldilocks.fairwinds.com/vpa-update-mode":
+                  object.metadata.name in variables.autoNamespaces
+                    ? "InPlaceOrRecreate"
+                    : "Off"
+              }
+            }
+          }
