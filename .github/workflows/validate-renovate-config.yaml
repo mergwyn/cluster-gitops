@@ -18,7 +18,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     container:
-      image: renovate/renovate:latest@sha256:160dba96ab1334b6834bdcb33bea918178b358633d8e127a1aa03c3872640a80
+      image: renovate/renovate:latest@sha256:e07e69a74280069c6b0d23caaaac0821b19a146f3a95f8fa9e2187c7532309bb
       options: --user root
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
