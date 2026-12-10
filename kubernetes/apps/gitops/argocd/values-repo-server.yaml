@@ -39,7 +39,7 @@ repoServer:
 
   initContainers:
     - name: download-tools
-      image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+      image: alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
       command: ["sh", "-c"]
       args:
         - |
@@ -59,7 +59,7 @@ repoServer:
           # renovate: datasource=github-tags depName=jkroepke/helm-secrets
           SECRETS_VERSION="4.7.11"
           # renovate: datasource=github-releases depName=databus23/helm-diff
-          DIFF_VERSION="v3.15.15"
+          DIFF_VERSION="v3.15.16"
 
           # 1. Download core binaries
           wget -qO- "https://get.helm.sh/helm-${CUSTOM_HELM_VERSION}-linux-amd64.tar.gz" | tar -xz -C /tmp
