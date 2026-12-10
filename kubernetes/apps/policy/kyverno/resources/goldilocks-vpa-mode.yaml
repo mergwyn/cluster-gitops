@@ -20,7 +20,7 @@ spec:
         resources: ["namespaces"]
   variables:
     - name: autoNamespaces
-      expression: "['default', 'system', 'media', 'reloader-system']"
+      expression: "['default', 'system', 'media', 'reloader-system', 'vpn']"
   mutations:
     - patchType: ApplyConfiguration
       applyConfiguration:
