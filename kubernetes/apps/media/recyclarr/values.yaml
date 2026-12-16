@@ -19,9 +19,6 @@ controllers:
         envFrom:
           - secretRef:
               name: "{{ .Release.Name }}-secret"
-        args:
-          - sync
-          # - --debug
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
