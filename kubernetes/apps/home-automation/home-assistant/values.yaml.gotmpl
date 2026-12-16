@@ -52,7 +52,7 @@ controllers:
       config-initialisation:
         image:
           repository: docker.io/alpine/git
-          tag: v2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
+          tag: v2.56.1@sha256:e4b3f90659bd0bb4f68a3ebbefe976ec5d7b65e9299ec7f11448ecb876b719ec
         command: ["/bin/sh", "/scripts/initialise.sh"]
 
         securityContext:
@@ -63,7 +63,7 @@ controllers:
         image:
           repository: ghcr.io/home-assistant/home-assistant
           # yamllint disable-line rule:line-length
-          tag: 2026.10.4@sha256:23f4dfbb69ce76315dbc4de7915504f1c2dcecd7ca2648113a493a385972e133
+          tag: 2026.12.2@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d
         env:
           TZ: Europe/London
           VENV_FOLDER: /venv
@@ -80,7 +80,7 @@ controllers:
       sqlite-tools:
         image:
           repository: docker.io/library/alpine
-          tag: 3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+          tag: 3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
         command: ["/bin/sh", "-c"]
         args:
           - apk add --no-cache sqlite && sleep infinity
@@ -91,7 +91,7 @@ controllers:
         image:
           repository: ghcr.io/coder/code-server
           # yamllint disable-line rule:line-length
-          tag: 4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9
+          tag: 4.150.0@sha256:7d9dc40e24bc3629179e3faf6902b3878b2947897e1c0ffa57e4f9b4fe201ceb
         args:
           - --auth=none
           - --disable-telemetry
