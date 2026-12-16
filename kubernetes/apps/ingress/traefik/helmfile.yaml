@@ -13,7 +13,7 @@ repositories:
 releases:
   - name: traefik
     chart: traefik/traefik
-    version: 41.7.1
+    version: 42.4.3
     inherit:
       - template: namespace
     values:
