@@ -4,17 +4,10 @@
 controllers:
   recyclarr:
     enabled: true
-    type: cronjob
-    cronjob:
-      schedule: 0 0 * * *
-      backoffLimit: 0
-      concurrencyPolicy: Forbid
-      successfulJobsHistory: 1
-      failedJobsHistory: 1
-      ttlSecondsAfterFinished: 86400
-    annotations:
-      reloader.stakater.com/auto: "true"
-
+    type: deployment
+    pod:
+      annotations:
+        reloader.stakater.com/auto: "true"
     containers:
       app:
         image:
@@ -35,9 +28,10 @@ controllers:
           capabilities: { drop: ["ALL"] }
         resources:
           requests:
-            cpu: 10m
-          limits:
+            cpu: 5m
             memory: 128Mi
+          limits:
+            memory: 256Mi
     pod:
       restartPolicy: Never
 

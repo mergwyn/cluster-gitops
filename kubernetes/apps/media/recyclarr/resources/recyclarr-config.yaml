@@ -91,6 +91,11 @@ data:
             rename: true
             standard: plex-tmdb
   settings.yml: |-
+    server:
+      logging:
+        files: false
+      schedule:
+        cron: 0 0 * * *
     resource_providers:
       - name: local-sonarr-cfs
         type: custom-formats
