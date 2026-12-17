@@ -1,0 +1,52 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.3.0/charts/library/common/values.schema.json
+
+controllers:
+  seerr:
+    enabled: true
+    type: deployment
+    annotations:
+      reloader.stakater.com/auto: "true"
+    pod:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    containers:
+      app:
+        image:
+          repository: ghcr.io/seerr-team/seerr
+          tag: v3.5.2
+        env:
+          TZ: "Europe/London"
+          LOG_LEVEL: debug
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          requests:
+            cpu: 600m
+            memory: 670M
+          limits:
+            memory: 2G
+
+service:
+  app:
+    forceRename: "{{.Release.Name}}"
+    type: ClusterIP
+    ports:
+      http:
+        port: 5055
+
+persistence:
+  config:
+    type: persistentVolumeClaim
+    existingClaim: seerr-config
+    globalMounts:
+      - path: /app/config
