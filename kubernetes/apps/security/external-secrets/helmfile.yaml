@@ -25,6 +25,7 @@ releases:
 
   # Additional raw manifests
   - name: external-secrets-resources
+    chart: ./resources
     inherit:
     - template: namespace
     - template: raw
