@@ -17,6 +17,7 @@ releases:
       - values.yaml
 
   - name: openebs-extra
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

@@ -18,6 +18,7 @@ releases:
       - values.yaml.gotmpl
 
   - name: openwebui-external-secret
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

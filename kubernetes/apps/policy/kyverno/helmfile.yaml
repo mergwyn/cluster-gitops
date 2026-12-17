@@ -19,6 +19,7 @@ releases:
       - values.yaml
 
   - name: kyverno-policies
+    chart: ./resources
     needs:
       - kyverno
     inherit:

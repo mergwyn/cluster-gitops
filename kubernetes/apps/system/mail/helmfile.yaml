@@ -17,6 +17,7 @@ releases:
       - values.yaml
 
   - name: mail-external-secret
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

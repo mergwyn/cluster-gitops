@@ -19,6 +19,7 @@ releases:
       - externalsecret.yaml
 
   - name: recyclarr-files
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

@@ -5,6 +5,7 @@ bases:
 
 releases:
   - name: nfs-media
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

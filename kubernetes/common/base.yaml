@@ -1,40 +1,37 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/helmfile
 
-# NOTE: all paths below resolve from the including app's helmfile directory,
-# not from this file. Apps must sit at kubernetes/apps/<tier>/<app>/.
-
 environments:
   prod: &prod
     values:
-      - ../../../clusters/_common.yaml
-      - ../../../clusters/prod.yaml
+      - ../clusters/_common.yaml
+      - ../clusters/prod.yaml
   dev:
     values:
-      - ../../../clusters/_common.yaml
-      - ../../../clusters/dev.yaml
+      - ../clusters/_common.yaml
+      - ../clusters/dev.yaml
   default: *prod
 
 templates:
   namespace:
     namespace: '{{ requiredEnv "HELMFILE_NAMESPACE" }}'
   raw:
-    chart: ./resources
+    # Calling helmfile needs to include 'chart: ./resources'
     transformers:
-      - ../../../common/transformers/common-annotations.yaml.gotmpl
-      - ../../../common/transformers/common-labels.yaml.gotmpl
+      - transformers/common-annotations.yaml.gotmpl
+      - transformers/common-labels.yaml.gotmpl
   cluster-scoped:
     transformers:
-      - ../../../common/transformers/strip-namespace.yaml
+      - transformers/strip-namespace.yaml
   git-sync:
     values:
-     - ../../../common/values/git-sync-values.yaml.gotmpl
+     - values/git-sync-values.yaml.gotmpl
   vpn:
     values:
-      - ../../../common/values/vpn-routing-values.yaml.gotmpl
+      - values/vpn-routing-values.yaml.gotmpl
   velero-exclude:
     transformers:
-      - ../../../common/transformers/velero-exclude-from-backup.yaml
+      - transformers/velero-exclude-from-backup.yaml
 
 helmDefaults:
   wait: true

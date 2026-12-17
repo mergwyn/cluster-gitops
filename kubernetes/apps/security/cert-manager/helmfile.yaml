@@ -20,6 +20,7 @@ releases:
       - values.yaml
 
   - name: cert-manager-resources
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

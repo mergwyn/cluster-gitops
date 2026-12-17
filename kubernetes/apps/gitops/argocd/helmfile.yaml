@@ -22,6 +22,7 @@ releases:
       - values-repo-server.yaml
 
   - name: argocd-resources
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

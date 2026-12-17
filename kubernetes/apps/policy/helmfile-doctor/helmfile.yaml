@@ -6,6 +6,7 @@ bases:
 
 releases:
   - name: helmfile-doctor
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

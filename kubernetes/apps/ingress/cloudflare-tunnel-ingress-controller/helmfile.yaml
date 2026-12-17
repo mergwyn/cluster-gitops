@@ -20,6 +20,7 @@ releases:
       - values.yaml
 
   - name: cloudflare-tunnel-ingress-controller-external-secret
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw

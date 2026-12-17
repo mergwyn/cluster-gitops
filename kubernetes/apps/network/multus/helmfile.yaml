@@ -19,6 +19,7 @@ releases:
       - values.yaml
 
   - name: multus-resources
+    chart: ./resources
     inherit:
       - template: namespace
       - template: raw
