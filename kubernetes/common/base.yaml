@@ -1,9 +1,6 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/helmfile
 
-# NOTE: all paths below resolve from the including app's helmfile directory,
-# not from this file. Apps must sit at kubernetes/apps/<tier>/<app>/.
-
 environments:
   prod: &prod
     values:
