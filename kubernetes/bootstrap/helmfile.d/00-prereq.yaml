@@ -23,7 +23,7 @@ releases:
   - name: kube-prometheus-stack
     chart: prometheus-community/kube-prometheus-stack
     namespace: monitoring
-    version: 93.11.1
+    version: 94.5.0
     set:
       - name: crds.enabled
         value: "true"
