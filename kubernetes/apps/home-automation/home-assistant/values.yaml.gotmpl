@@ -72,10 +72,10 @@ controllers:
               name: "{{.Release.Name}}-github"
         resources:
           requests:
-            cpu: 163m
-            memory: 1239M
+            cpu: 34m
+            memory: 2176Mi
           limits:
-            memory: 2G
+            memory: 2715Mi
 
       sqlite-tools:
         image:
@@ -112,9 +112,9 @@ controllers:
         resources:
           requests:
             cpu: 10m
-            memory: 978M
+            memory: 105Mi
           limits:
-            memory: 5G
+            memory: 1859Mi
 
 service:
   app:
