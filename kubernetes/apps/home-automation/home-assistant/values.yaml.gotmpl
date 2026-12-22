@@ -19,6 +19,26 @@ controllers:
       dnsPolicy: ClusterFirstWithHostNet
 
       annotations:
+        goldilocks.fairwinds.com/vpa-resource-policy: |
+          {
+            "containerPolicies": [
+              {
+                "containerName": "app",
+                "controlledValues": "RequestsOnly",
+                "minAllowed": {
+                  "cpu": "120m",
+                  "memory": "1952Mi"
+                }
+              },
+              {
+                "containerName": "code-server",
+                "controlledValues": "RequestsOnly",
+                "minAllowed": {
+                  "cpu": "100m",
+                  "memory": "2304Mi"
+                }
+              }
+
     #        pre.hook.backup.velero.io/container: sqlite-tools
     #        pre.hook.backup.velero.io/command: |
     #          /bin/sh -c '
