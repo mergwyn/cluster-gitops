@@ -9,7 +9,7 @@ controllers:
         restartPolicy: Always   # native sidecar, needs Kubernetes 1.28+
         image:
           repository: docker.io/alpine/git
-          tag: v2.56.1@sha256:af4922c521d27bb75cb34e3c88c763134fec1d454a8e1f857a17558f5ea52fb1
+          tag: v2.56.1@sha256:9715cfe170c5ace9f686bf65e325bca30296b8ad7ba20a910e4db2df17a224d5
         command: ["/bin/sh", "/scripts/sync.sh"]
         env:
           GITHUB_USER: {{ required "gitSync.githubUser is required" (.Values | get "gitSync.githubUser" "") | quote }}
