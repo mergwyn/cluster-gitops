@@ -10,7 +10,7 @@ repositories:
 releases:
   - name: vpa
     chart: fairwinds-stable/vpa
-    version: 5.2.2
+    version: 5.2.3
     values:
       - values.yaml
     inherit:
