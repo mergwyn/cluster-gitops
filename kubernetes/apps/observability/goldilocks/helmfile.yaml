@@ -11,7 +11,7 @@ repositories:
 releases:
   - name: goldilocks
     chart: fairwinds-stable/goldilocks
-    version: 11.3.2
+    version: 11.3.3
     inherit:
       - template: namespace
     values:
