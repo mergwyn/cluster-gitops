@@ -72,7 +72,7 @@ spec:
             periodSeconds: 5
           resources:
             requests: { cpu: 25m, memory: 284Mi }
-            limits: { memory: 298Mi }         # was 128Mi
+            limits: { memory: 350Mi }
 ---
 apiVersion: v1
 kind: Service
