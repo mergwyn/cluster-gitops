@@ -11,7 +11,7 @@ repositories:
 releases:
   - name: argocd
     chart: argoproj/argo-cd
-    version: 10.20.12
+    version: 10.20.14
     inherit:
       - template: namespace
     secrets:
