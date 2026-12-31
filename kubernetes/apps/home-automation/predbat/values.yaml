@@ -22,7 +22,7 @@ controllers:
       predbat:
         image:
           repository: nipar44/predbat_addon
-          tag: alpine-v10.0.6@sha256:e7213f9b638b83851b878f1f790bed5cac45fbf1f9d850601975c52dbdbcd268
+          tag: alpine-v10.1.0@sha256:35ae0cdf49f426f3aaec225c06d2b67cc9a58a4a517da752c67e3e0be938ae3b
         env:
           TZ: "Europe/London"
 
